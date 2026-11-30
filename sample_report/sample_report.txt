@@ -1,0 +1,240 @@
+Linux Security Checker v2.0 - scan started Thu Nov 26 16:17:22 UTC 2026
+
+▶ [1/14] System Information  █░░░░░░░░░░░░░░ 7%
+  Host   : vm          OS     : Ubuntu 24.04.5 LTS
+  Kernel : 6.18.44-fc-v880     Arch   : x86_64
+  Uptime : up 0 minutes     Memory : 352Mi / 3.9Gi     Disk(/) : 6.6G / 252G (40%)
+  [PASS] SYS-01  LOW      Running as root - full audit possible
+  [PASS] SYS-02  LOW      Root disk usage is healthy (40%)
+
+▶ [2/14] User Account Security  ██░░░░░░░░░░░░░ 14%
+  [PASS] USR-01  CRITICAL Only 'root' has UID 0
+  [PASS] USR-02  CRITICAL No accounts with empty passwords
+  [PASS] USR-03  MEDIUM   Root password login is locked (use sudo)
+  [PASS] USR-04  MEDIUM   No duplicate UIDs
+  [WARN] USR-05  MEDIUM   System accounts with login shell: claude 
+             -> fix: (manual) usermod -s /usr/sbin/nologin <user>
+  sudo group members: ubuntu
+  [PASS] USR-06  LOW      Sudo group is small (1 members)
+
+▶ [3/14] Password Policy  ███░░░░░░░░░░░░ 21%
+  [WARN] PWD-01  MEDIUM   PASS_MAX_DAYS = 99999 (recommended <= 90)
+             -> fix: set_logindefs PASS_MAX_DAYS 90
+  [WARN] PWD-02  LOW      PASS_MIN_DAYS = 0 (recommended >= 1)
+             -> fix: set_logindefs PASS_MIN_DAYS 1
+  [PASS] PWD-03  LOW      PASS_WARN_AGE = 7 (>= 7)
+  [WARN] PWD-04  MEDIUM   No password complexity module
+             -> fix: apt-get install -y libpam-pwquality
+  [WARN] PWD-05  MEDIUM   No account lockout (brute-force protection)
+             -> fix: (manual) Configure pam_faillock in /etc/pam.d/common-auth
+
+▶ [4/14] SSH Server Hardening  ████░░░░░░░░░░░ 28%
+  [PASS] SSH-00  LOW      OpenSSH server not installed (smaller attack surface)
+
+▶ [5/14] Firewall  █████░░░░░░░░░░ 35%
+  [FAIL] FW-01   HIGH     No firewall detected
+             -> fix: apt-get install -y ufw && ufw --force enable
+
+▶ [6/14] Open Ports & Network Exposure  ██████░░░░░░░░░ 42%
+  [WARN] NET-00  LOW      'ss' not available
+             -> fix: apt-get install -y iproute2
+
+▶ [7/14] Critical Files & Permissions  ███████░░░░░░░░ 50%
+  [PASS] FILE-01 HIGH     /etc/passwd permission is 644 (max allowed 644)
+  [PASS] FILE-02 CRITICAL /etc/shadow permission is 640 (max allowed 640)
+  [PASS] FILE-03 MEDIUM   /etc/group permission is 644 (max allowed 644)
+  [PASS] FILE-04 HIGH     /etc/gshadow permission is 640 (max allowed 640)
+  [PASS] FILE-10 CRITICAL No world-writable files in /etc
+  [PASS] FILE-11 MEDIUM   No world-writable dirs without sticky bit
+  SUID binaries found: 11
+  [PASS] FILE-12 MEDIUM   SUID file count is normal (11)
+  [FAIL] FILE-13 HIGH     SUID files NOT owned by any package (possible backdoor): /usr/bin/fusermount3 
+             -> fix: (manual) Investigate: chmod u-s <file>
+  [PASS] FILE-14 LOW      No unowned files
+  [PASS] FILE-15 MEDIUM   Home directories are private
+
+▶ [8/14] System Updates  ████████░░░░░░░ 57%
+  [PASS] UPD-01  HIGH     No pending upgrades (per local cache)
+  [WARN] UPD-02  MEDIUM   Automatic security updates missing
+             -> fix: apt-get install -y unattended-upgrades
+  [PASS] UPD-03  LOW      No reboot pending
+
+▶ [9/14] Security Services & Risky Packages  █████████░░░░░░ 64%
+  [WARN] SVC-01  MEDIUM   apparmor is not running
+             -> fix: apt-get install -y apparmor && systemctl enable --now apparmor
+  [WARN] SVC-02  MEDIUM   fail2ban is not running
+             -> fix: apt-get install -y fail2ban && systemctl enable --now fail2ban
+  [WARN] SVC-03  MEDIUM   auditd is not running
+             -> fix: apt-get install -y auditd && systemctl enable --now auditd
+  [PASS] SVC-10  HIGH     No insecure legacy packages installed
+
+▶ [10/14] Kernel & Network Hardening (sysctl)  ██████████░░░░░ 71%
+  [PASS] KRN-01  HIGH     net.ipv4.ip_forward = 0
+  [PASS] KRN-02  MEDIUM   net.ipv4.conf.all.accept_redirects = 0
+  [PASS] KRN-03  MEDIUM   net.ipv4.conf.all.send_redirects = 0
+  [PASS] KRN-04  MEDIUM   net.ipv4.conf.all.accept_source_route = 0
+  [PASS] KRN-05  LOW      net.ipv4.icmp_echo_ignore_broadcasts = 1
+  [PASS] KRN-06  MEDIUM   net.ipv4.tcp_syncookies = 1
+  [PASS] KRN-07  HIGH     kernel.randomize_va_space = 2
+  [PASS] KRN-08  MEDIUM   fs.suid_dumpable = 0
+  [PASS] KRN-09  LOW      kernel.dmesg_restrict = 1
+
+▶ [11/14] Login Activity & Attack Detection  ███████████░░░░ 78%
+  [WARN] LOG-01  LOW      No readable authentication log
+             -> fix: (manual) Run as root / install rsyslog
+
+▶ [12/14] Scheduled Jobs (cron)  ████████████░░░ 85%
+  [PASS] CRN-02  HIGH     No world-writable cron files
+
+▶ [13/14] File Integrity Monitor (SHA-256)  █████████████░░ 92%
+  [PASS] INT-01  CRITICAL All 7 monitored files match the baseline
+
+▶ [14/14] Extra Hardening Checks  ███████████████ 100%
+  [PASS] MSC-01  HIGH     No passwordless sudo (NOPASSWD) rules
+  [WARN] MSC-02  LOW      Default UMASK is 022 (recommended 027)
+             -> fix: set_logindefs UMASK 027
+  [WARN] MSC-03  LOW      No idle shell timeout
+             -> fix: echo 'TMOUT=600; readonly TMOUT; export TMOUT' > /etc/profile.d/99-timeout.sh
+  [PASS] MSC-04  MEDIUM   No users in 'docker' group (root-equivalent)
+
+════════════════════ FINAL SUMMARY ════════════════════
+  Checks : 49     PASS 34   WARN 13   FAIL 2
+  Open issues by severity :  CRITICAL 0  HIGH 2  MEDIUM 8  LOW 5
+
+  SECURITY SCORE : 85/100   Grade B (GOOD)
+  [██████████████████████████████████░░░░░░]
+
+  Top priority issues:
+   ✘ [FW-01] No firewall detected
+   ✘ [FILE-13] SUID files NOT owned by any package (possible backdoor): /usr/bin/fusermount3 
+
+🛠  AUTO-HARDENING MODE
+   Config backups are saved as *.lsc.bak. Answer: y=yes  n=no  a=all  q=quit
+  ✔ fixed [PWD-01]
+  ✔ fixed [PWD-02]
+  skipped
+  skipped
+  skipped
+  ✘ failed [UPD-02] see /tmp/lsc_fix.log
+  skipped
+  skipped
+  skipped
+  skipped
+  ✔ fixed [MSC-03]
+
+  Fixes applied: 3
+
+↻ Re-scanning to measure improvement...
+
+▶ [1/14] System Information  █░░░░░░░░░░░░░░ 7%
+  Host   : vm          OS     : Ubuntu 24.04.5 LTS
+  Kernel : 6.18.44-fc-v880     Arch   : x86_64
+  Uptime : up 0 minutes     Memory : 361Mi / 3.9Gi     Disk(/) : 6.6G / 252G (40%)
+  [PASS] SYS-01  LOW      Running as root - full audit possible
+  [PASS] SYS-02  LOW      Root disk usage is healthy (40%)
+
+▶ [2/14] User Account Security  ██░░░░░░░░░░░░░ 14%
+  [PASS] USR-01  CRITICAL Only 'root' has UID 0
+  [PASS] USR-02  CRITICAL No accounts with empty passwords
+  [PASS] USR-03  MEDIUM   Root password login is locked (use sudo)
+  [PASS] USR-04  MEDIUM   No duplicate UIDs
+  [WARN] USR-05  MEDIUM   System accounts with login shell: claude 
+             -> fix: (manual) usermod -s /usr/sbin/nologin <user>
+  sudo group members: ubuntu
+  [PASS] USR-06  LOW      Sudo group is small (1 members)
+
+▶ [3/14] Password Policy  ███░░░░░░░░░░░░ 21%
+  [PASS] PWD-01  MEDIUM   PASS_MAX_DAYS = 90 (<= 90)
+  [PASS] PWD-02  LOW      PASS_MIN_DAYS = 1 (>= 1)
+  [PASS] PWD-03  LOW      PASS_WARN_AGE = 7 (>= 7)
+  [WARN] PWD-04  MEDIUM   No password complexity module
+             -> fix: apt-get install -y libpam-pwquality
+  [WARN] PWD-05  MEDIUM   No account lockout (brute-force protection)
+             -> fix: (manual) Configure pam_faillock in /etc/pam.d/common-auth
+
+▶ [4/14] SSH Server Hardening  ████░░░░░░░░░░░ 28%
+  [PASS] SSH-00  LOW      OpenSSH server not installed (smaller attack surface)
+
+▶ [5/14] Firewall  █████░░░░░░░░░░ 35%
+  [FAIL] FW-01   HIGH     No firewall detected
+             -> fix: apt-get install -y ufw && ufw --force enable
+
+▶ [6/14] Open Ports & Network Exposure  ██████░░░░░░░░░ 42%
+  [WARN] NET-00  LOW      'ss' not available
+             -> fix: apt-get install -y iproute2
+
+▶ [7/14] Critical Files & Permissions  ███████░░░░░░░░ 50%
+  [PASS] FILE-01 HIGH     /etc/passwd permission is 644 (max allowed 644)
+  [PASS] FILE-02 CRITICAL /etc/shadow permission is 640 (max allowed 640)
+  [PASS] FILE-03 MEDIUM   /etc/group permission is 644 (max allowed 644)
+  [PASS] FILE-04 HIGH     /etc/gshadow permission is 640 (max allowed 640)
+  [PASS] FILE-10 CRITICAL No world-writable files in /etc
+  [PASS] FILE-11 MEDIUM   No world-writable dirs without sticky bit
+  SUID binaries found: 11
+  [PASS] FILE-12 MEDIUM   SUID file count is normal (11)
+  [FAIL] FILE-13 HIGH     SUID files NOT owned by any package (possible backdoor): /usr/bin/fusermount3 
+             -> fix: (manual) Investigate: chmod u-s <file>
+  [PASS] FILE-14 LOW      No unowned files
+  [PASS] FILE-15 MEDIUM   Home directories are private
+
+▶ [8/14] System Updates  ████████░░░░░░░ 57%
+  [PASS] UPD-01  HIGH     No pending upgrades (per local cache)
+  [WARN] UPD-02  MEDIUM   Automatic security updates missing
+             -> fix: apt-get install -y unattended-upgrades
+  [PASS] UPD-03  LOW      No reboot pending
+
+▶ [9/14] Security Services & Risky Packages  █████████░░░░░░ 64%
+  [WARN] SVC-01  MEDIUM   apparmor is not running
+             -> fix: apt-get install -y apparmor && systemctl enable --now apparmor
+  [WARN] SVC-02  MEDIUM   fail2ban is not running
+             -> fix: apt-get install -y fail2ban && systemctl enable --now fail2ban
+  [WARN] SVC-03  MEDIUM   auditd is not running
+             -> fix: apt-get install -y auditd && systemctl enable --now auditd
+  [PASS] SVC-10  HIGH     No insecure legacy packages installed
+
+▶ [10/14] Kernel & Network Hardening (sysctl)  ██████████░░░░░ 71%
+  [PASS] KRN-01  HIGH     net.ipv4.ip_forward = 0
+  [PASS] KRN-02  MEDIUM   net.ipv4.conf.all.accept_redirects = 0
+  [PASS] KRN-03  MEDIUM   net.ipv4.conf.all.send_redirects = 0
+  [PASS] KRN-04  MEDIUM   net.ipv4.conf.all.accept_source_route = 0
+  [PASS] KRN-05  LOW      net.ipv4.icmp_echo_ignore_broadcasts = 1
+  [PASS] KRN-06  MEDIUM   net.ipv4.tcp_syncookies = 1
+  [PASS] KRN-07  HIGH     kernel.randomize_va_space = 2
+  [PASS] KRN-08  MEDIUM   fs.suid_dumpable = 0
+  [PASS] KRN-09  LOW      kernel.dmesg_restrict = 1
+
+▶ [11/14] Login Activity & Attack Detection  ███████████░░░░ 78%
+  [WARN] LOG-01  LOW      No readable authentication log
+             -> fix: (manual) Run as root / install rsyslog
+
+▶ [12/14] Scheduled Jobs (cron)  ████████████░░░ 85%
+  [PASS] CRN-02  HIGH     No world-writable cron files
+
+▶ [13/14] File Integrity Monitor (SHA-256)  █████████████░░ 92%
+  [PASS] INT-01  CRITICAL All 7 monitored files match the baseline
+
+▶ [14/14] Extra Hardening Checks  ███████████████ 100%
+  [PASS] MSC-01  HIGH     No passwordless sudo (NOPASSWD) rules
+  [WARN] MSC-02  LOW      Default UMASK is 022 (recommended 027)
+             -> fix: set_logindefs UMASK 027
+  [PASS] MSC-03  LOW      Idle shell timeout (TMOUT) configured
+  [PASS] MSC-04  MEDIUM   No users in 'docker' group (root-equivalent)
+
+════════════════════ FINAL SUMMARY ════════════════════
+  Checks : 49     PASS 37   WARN 10   FAIL 2
+  Open issues by severity :  CRITICAL 0  HIGH 2  MEDIUM 7  LOW 3
+
+  SECURITY SCORE : 86/100   Grade B (GOOD)
+  [██████████████████████████████████░░░░░░]
+  Improvement after auto-hardening : 85 → 86  (+1)
+
+  Top priority issues:
+   ✘ [FW-01] No firewall detected
+   ✘ [FILE-13] SUID files NOT owned by any package (possible backdoor): /usr/bin/fusermount3 
+
+📄 Reports saved:
+   TXT  : /tmp/lsctest/rep5/lsc_20261126_161722.txt
+   JSON : /tmp/lsctest/rep5/lsc_20261126_161722.json
+   HTML : /tmp/lsctest/rep5/lsc_20261126_161722.html   (open in a browser: xdg-open "/tmp/lsctest/rep5/lsc_20261126_161722.html")
+   Scan finished in 5s
+
