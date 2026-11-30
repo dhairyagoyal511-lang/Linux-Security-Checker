@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux Security Report - vm</title>
+<style>
+:root{--bg:#0b1020;--card:#141b34;--card2:#1b2447;--tx:#e8ecff;--mut:#8f9bc7;--ok:#2ecc71;--wn:#f5b942;--bd:#ff5c6c;--ac:#6c8cff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{padding:32px 28px;background:linear-gradient(120deg,#1a2a6c,#2b1f5c 60%,#0b1020)}
+header h1{margin:0 0 6px;font-size:26px}header p{margin:0;color:#c5cdf5;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid #232d57;border-radius:16px;padding:20px}
+.card h3{margin:0 0 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ring{display:flex;align-items:center;gap:22px}.ring svg{flex:none}
+.big{font-size:34px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.cnt{display:flex;gap:12px}.cnt div{flex:1;text-align:center;background:var(--card2);border-radius:12px;padding:14px 6px}
+.cnt b{display:block;font-size:30px}.ok{color:var(--ok)}.wn{color:var(--wn)}.bd{color:var(--bd)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sev{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.CRITICAL{background:#5a1020;color:#ff8c9a}.HIGH{background:#5a2a10;color:#ffb27a}.MEDIUM{background:#52450f;color:#f5d36b}.LOW{background:#1d3358;color:#8fb8ff}
+.st{display:inline-block;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:700}
+.st.PASS{background:#10401f;color:#6be08f}.st.WARN{background:#52450f;color:#f5d36b}.st.FAIL{background:#5a1020;color:#ff8c9a}
+.cb{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.tr{background:var(--card2);height:9px;border-radius:9px;overflow:hidden}.fi{height:100%;border-radius:9px}
+ul{margin:0;padding-left:0;list-style:none}li{margin:7px 0;font-size:14px}
+pre{margin:0;white-space:pre-wrap;font-size:12px;color:#b9c4f5;max-height:220px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:var(--card2);text-align:left;padding:10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid #232d57;vertical-align:top}tr:hover td{background:#18214a}
+code{background:#0b1020;padding:2px 6px;border-radius:5px;color:#9fe3b0;font-size:12px}.man{color:var(--mut);font-style:italic}
+.tb{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tb button{background:var(--card2);color:var(--tx);border:1px solid #2c3870;border-radius:9px;padding:7px 14px;cursor:pointer}
+.tb button.on{background:var(--ac);border-color:var(--ac);color:#fff}.tb input{flex:1;min-width:180px;background:var(--card2);border:1px solid #2c3870;color:var(--tx);border-radius:9px;padding:7px 12px}
+.imp{background:#10401f;border:1px solid #2ecc71;border-radius:12px;padding:12px 16px;margin-bottom:18px}
+.wrap{overflow-x:auto}footer{text-align:center;color:var(--mut);font-size:12px;padding:26px}
+@media print{body{background:#fff;color:#000}.card,th,td{background:#fff!important;color:#000!important}header{background:#fff;color:#000}.tb{display:none}}
+</style></head><body>
+<header><h1>🛡️ Linux Security Audit Report</h1>
+<p>vm &nbsp;•&nbsp; Ubuntu 24.04.5 LTS &nbsp;•&nbsp; Kernel 6.18.44-fc-v880 &nbsp;•&nbsp; 26 Nov 2026, 16:17 &nbsp;•&nbsp; Scan time 5s</p></header>
+<main><div class="imp">🛠 Auto-hardening improved the score from <b>85</b> to <b>86</b> (+1)</div>
+<div class="grid">
+ <div class="card"><h3>Security Score</h3><div class="ring">
+  <svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="54" fill="none" stroke="#232d57" stroke-width="12"/>
+  <circle cx="70" cy="70" r="54" fill="none" stroke="#7bd88f" stroke-width="12" stroke-linecap="round" stroke-dasharray="291.8 339.292" transform="rotate(-90 70 70)"/>
+  <text x="70" y="76" text-anchor="middle" fill="#fff" font-size="32" font-weight="700">86</text></svg>
+  <div><div class="big" style="color:#7bd88f">Grade B</div><div class="mut">GOOD<br>score out of 100<br>(severity weighted)</div></div></div></div>
+ <div class="card"><h3>Results</h3><div class="cnt"><div><b class="ok">37</b><span class="mut">PASS</span></div><div><b class="wn">10</b><span class="mut">WARN</span></div><div><b class="bd">2</b><span class="mut">FAIL</span></div></div>
+  <div class="chips"><span class="sev CRITICAL">CRITICAL 0</span><span class="sev HIGH">HIGH 2</span><span class="sev MEDIUM">MEDIUM 7</span><span class="sev LOW">LOW 3</span></div>
+  <p class="mut" style="margin:14px 0 0">Open issues by severity. Total checks: 49</p></div>
+ <div class="card"><h3>Score by Category</h3><div class="cb"><span>System</span><div class="tr"><div class="fi" style="width:100%;background:#2ecc71"></div></div><b>100%</b></div><div class="cb"><span>Users</span><div class="tr"><div class="fi" style="width:83%;background:#2ecc71"></div></div><b>83%</b></div><div class="cb"><span>Passwords</span><div class="tr"><div class="fi" style="width:60%;background:#f5b942"></div></div><b>60%</b></div><div class="cb"><span>SSH</span><div class="tr"><div class="fi" style="width:100%;background:#2ecc71"></div></div><b>100%</b></div><div class="cb"><span>Firewall</span><div class="tr"><div class="fi" style="width:0%;background:#ff5c6c"></div></div><b>0%</b></div><div class="cb"><span>Network</span><div class="tr"><div class="fi" style="width:0%;background:#ff5c6c"></div></div><b>0%</b></div><div class="cb"><span>Files</span><div class="tr"><div class="fi" style="width:90%;background:#2ecc71"></div></div><b>90%</b></div><div class="cb"><span>Updates</span><div class="tr"><div class="fi" style="width:66%;background:#f5b942"></div></div><b>66%</b></div><div class="cb"><span>Services</span><div class="tr"><div class="fi" style="width:25%;background:#ff5c6c"></div></div><b>25%</b></div><div class="cb"><span>Kernel</span><div class="tr"><div class="fi" style="width:100%;background:#2ecc71"></div></div><b>100%</b></div><div class="cb"><span>Logs</span><div class="tr"><div class="fi" style="width:0%;background:#ff5c6c"></div></div><b>0%</b></div><div class="cb"><span>Cron</span><div class="tr"><div class="fi" style="width:100%;background:#2ecc71"></div></div><b>100%</b></div><div class="cb"><span>Integrity</span><div class="tr"><div class="fi" style="width:100%;background:#2ecc71"></div></div><b>100%</b></div><div class="cb"><span>Hardening</span><div class="tr"><div class="fi" style="width:75%;background:#f5b942"></div></div><b>75%</b></div></div>
+</div>
+<div class="grid">
+ <div class="card"><h3>Top Priority Issues</h3><ul><li><span class="sev HIGH">HIGH</span> <b>FW-01</b> No firewall detected</li><li><span class="sev HIGH">HIGH</span> <b>FILE-13</b> SUID files NOT owned by any package (possible backdoor): /usr/bin/fusermount3 </li></ul></div>
+ <div class="card"><h3>Listening Ports</h3><pre>n/a</pre></div>
+ <div class="card"><h3>Top Failed-Login IPs</h3><pre>No failed logins found</pre></div>
+</div>
+<div class="card"><h3>All Findings</h3>
+<div class="tb"><button class="on" onclick="flt('ALL',this)">All</button><button onclick="flt('FAIL',this)">Failed</button><button onclick="flt('WARN',this)">Warnings</button><button onclick="flt('PASS',this)">Passed</button><input id="q" placeholder="Search findings..." oninput="ap()"></div>
+<div class="wrap"><table id="t"><thead><tr><th>ID</th><th>Category</th><th>Severity</th><th>Status</th><th>Finding</th><th>Recommended fix</th></tr></thead><tbody>
+<tr data-st="PASS"><td>SYS-01</td><td>System</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>Running as root - full audit possible</td><td></td></tr>
+<tr data-st="PASS"><td>SYS-02</td><td>System</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>Root disk usage is healthy (40%)</td><td></td></tr>
+<tr data-st="PASS"><td>USR-01</td><td>Users</td><td><span class="sev CRITICAL">CRITICAL</span></td><td><span class="st PASS">PASS</span></td><td>Only 'root' has UID 0</td><td></td></tr>
+<tr data-st="PASS"><td>USR-02</td><td>Users</td><td><span class="sev CRITICAL">CRITICAL</span></td><td><span class="st PASS">PASS</span></td><td>No accounts with empty passwords</td><td></td></tr>
+<tr data-st="PASS"><td>USR-03</td><td>Users</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>Root password login is locked (use sudo)</td><td></td></tr>
+<tr data-st="PASS"><td>USR-04</td><td>Users</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>No duplicate UIDs</td><td></td></tr>
+<tr data-st="WARN"><td>USR-05</td><td>Users</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st WARN">WARN</span></td><td>System accounts with login shell: claude </td><td><span class="man">Manual: usermod -s /usr/sbin/nologin <lt;user>gt;</span></td></tr>
+<tr data-st="PASS"><td>USR-06</td><td>Users</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>Sudo group is small (1 members)</td><td></td></tr>
+<tr data-st="PASS"><td>PWD-01</td><td>Passwords</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>PASS_MAX_DAYS = 90 (<lt;= 90)</td><td></td></tr>
+<tr data-st="PASS"><td>PWD-02</td><td>Passwords</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>PASS_MIN_DAYS = 1 (>gt;= 1)</td><td></td></tr>
+<tr data-st="PASS"><td>PWD-03</td><td>Passwords</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>PASS_WARN_AGE = 7 (>gt;= 7)</td><td></td></tr>
+<tr data-st="WARN"><td>PWD-04</td><td>Passwords</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st WARN">WARN</span></td><td>No password complexity module</td><td><code>apt-get install -y libpam-pwquality</code></td></tr>
+<tr data-st="WARN"><td>PWD-05</td><td>Passwords</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st WARN">WARN</span></td><td>No account lockout (brute-force protection)</td><td><span class="man">Manual: Configure pam_faillock in /etc/pam.d/common-auth</span></td></tr>
+<tr data-st="PASS"><td>SSH-00</td><td>SSH</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>OpenSSH server not installed (smaller attack surface)</td><td></td></tr>
+<tr data-st="FAIL"><td>FW-01</td><td>Firewall</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st FAIL">FAIL</span></td><td>No firewall detected</td><td><code>apt-get install -y ufw &amp;&amp; ufw --force enable</code></td></tr>
+<tr data-st="WARN"><td>NET-00</td><td>Network</td><td><span class="sev LOW">LOW</span></td><td><span class="st WARN">WARN</span></td><td>'ss' not available</td><td><code>apt-get install -y iproute2</code></td></tr>
+<tr data-st="PASS"><td>FILE-01</td><td>Files</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st PASS">PASS</span></td><td>/etc/passwd permission is 644 (max allowed 644)</td><td></td></tr>
+<tr data-st="PASS"><td>FILE-02</td><td>Files</td><td><span class="sev CRITICAL">CRITICAL</span></td><td><span class="st PASS">PASS</span></td><td>/etc/shadow permission is 640 (max allowed 640)</td><td></td></tr>
+<tr data-st="PASS"><td>FILE-03</td><td>Files</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>/etc/group permission is 644 (max allowed 644)</td><td></td></tr>
+<tr data-st="PASS"><td>FILE-04</td><td>Files</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st PASS">PASS</span></td><td>/etc/gshadow permission is 640 (max allowed 640)</td><td></td></tr>
+<tr data-st="PASS"><td>FILE-10</td><td>Files</td><td><span class="sev CRITICAL">CRITICAL</span></td><td><span class="st PASS">PASS</span></td><td>No world-writable files in /etc</td><td></td></tr>
+<tr data-st="PASS"><td>FILE-11</td><td>Files</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>No world-writable dirs without sticky bit</td><td></td></tr>
+<tr data-st="PASS"><td>FILE-12</td><td>Files</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>SUID file count is normal (11)</td><td></td></tr>
+<tr data-st="FAIL"><td>FILE-13</td><td>Files</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st FAIL">FAIL</span></td><td>SUID files NOT owned by any package (possible backdoor): /usr/bin/fusermount3 </td><td><span class="man">Manual: Investigate: chmod u-s <lt;file>gt;</span></td></tr>
+<tr data-st="PASS"><td>FILE-14</td><td>Files</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>No unowned files</td><td></td></tr>
+<tr data-st="PASS"><td>FILE-15</td><td>Files</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>Home directories are private</td><td></td></tr>
+<tr data-st="PASS"><td>UPD-01</td><td>Updates</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st PASS">PASS</span></td><td>No pending upgrades (per local cache)</td><td></td></tr>
+<tr data-st="WARN"><td>UPD-02</td><td>Updates</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st WARN">WARN</span></td><td>Automatic security updates missing</td><td><code>apt-get install -y unattended-upgrades</code></td></tr>
+<tr data-st="PASS"><td>UPD-03</td><td>Updates</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>No reboot pending</td><td></td></tr>
+<tr data-st="WARN"><td>SVC-01</td><td>Services</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st WARN">WARN</span></td><td>apparmor is not running</td><td><code>apt-get install -y apparmor &amp;&amp; systemctl enable --now apparmor</code></td></tr>
+<tr data-st="WARN"><td>SVC-02</td><td>Services</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st WARN">WARN</span></td><td>fail2ban is not running</td><td><code>apt-get install -y fail2ban &amp;&amp; systemctl enable --now fail2ban</code></td></tr>
+<tr data-st="WARN"><td>SVC-03</td><td>Services</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st WARN">WARN</span></td><td>auditd is not running</td><td><code>apt-get install -y auditd &amp;&amp; systemctl enable --now auditd</code></td></tr>
+<tr data-st="PASS"><td>SVC-10</td><td>Services</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st PASS">PASS</span></td><td>No insecure legacy packages installed</td><td></td></tr>
+<tr data-st="PASS"><td>KRN-01</td><td>Kernel</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st PASS">PASS</span></td><td>net.ipv4.ip_forward = 0</td><td></td></tr>
+<tr data-st="PASS"><td>KRN-02</td><td>Kernel</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>net.ipv4.conf.all.accept_redirects = 0</td><td></td></tr>
+<tr data-st="PASS"><td>KRN-03</td><td>Kernel</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>net.ipv4.conf.all.send_redirects = 0</td><td></td></tr>
+<tr data-st="PASS"><td>KRN-04</td><td>Kernel</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>net.ipv4.conf.all.accept_source_route = 0</td><td></td></tr>
+<tr data-st="PASS"><td>KRN-05</td><td>Kernel</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>net.ipv4.icmp_echo_ignore_broadcasts = 1</td><td></td></tr>
+<tr data-st="PASS"><td>KRN-06</td><td>Kernel</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>net.ipv4.tcp_syncookies = 1</td><td></td></tr>
+<tr data-st="PASS"><td>KRN-07</td><td>Kernel</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st PASS">PASS</span></td><td>kernel.randomize_va_space = 2</td><td></td></tr>
+<tr data-st="PASS"><td>KRN-08</td><td>Kernel</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>fs.suid_dumpable = 0</td><td></td></tr>
+<tr data-st="PASS"><td>KRN-09</td><td>Kernel</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>kernel.dmesg_restrict = 1</td><td></td></tr>
+<tr data-st="WARN"><td>LOG-01</td><td>Logs</td><td><span class="sev LOW">LOW</span></td><td><span class="st WARN">WARN</span></td><td>No readable authentication log</td><td><span class="man">Manual: Run as root / install rsyslog</span></td></tr>
+<tr data-st="PASS"><td>CRN-02</td><td>Cron</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st PASS">PASS</span></td><td>No world-writable cron files</td><td></td></tr>
+<tr data-st="PASS"><td>INT-01</td><td>Integrity</td><td><span class="sev CRITICAL">CRITICAL</span></td><td><span class="st PASS">PASS</span></td><td>All 7 monitored files match the baseline</td><td></td></tr>
+<tr data-st="PASS"><td>MSC-01</td><td>Hardening</td><td><span class="sev HIGH">HIGH</span></td><td><span class="st PASS">PASS</span></td><td>No passwordless sudo (NOPASSWD) rules</td><td></td></tr>
+<tr data-st="WARN"><td>MSC-02</td><td>Hardening</td><td><span class="sev LOW">LOW</span></td><td><span class="st WARN">WARN</span></td><td>Default UMASK is 022 (recommended 027)</td><td><code>set_logindefs UMASK 027</code></td></tr>
+<tr data-st="PASS"><td>MSC-03</td><td>Hardening</td><td><span class="sev LOW">LOW</span></td><td><span class="st PASS">PASS</span></td><td>Idle shell timeout (TMOUT) configured</td><td></td></tr>
+<tr data-st="PASS"><td>MSC-04</td><td>Hardening</td><td><span class="sev MEDIUM">MEDIUM</span></td><td><span class="st PASS">PASS</span></td><td>No users in 'docker' group (root-equivalent)</td><td></td></tr>
+</tbody></table></div></div></main>
+<footer>Generated by Linux Security Checker v2.0 &nbsp;•&nbsp; Mini Project - Linux &amp; Shell Programming (Cybersecurity)</footer>
+<script>
+var cur='ALL';
+function flt(s,b){cur=s;document.querySelectorAll('.tb button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');ap();}
+function ap(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('#t tbody tr').forEach(function(r){var ok=(cur=='ALL'||r.dataset.st==cur)&&r.textContent.toLowerCase().indexOf(q)>-1;r.style.display=ok?'':'none';});}
+</script></body></html>
